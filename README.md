@@ -48,34 +48,57 @@
 
 ## Install
 
-You need Git, [Node.js](https://nodejs.org) 18.3 or newer, and [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex), logged in.
+**Before you start**, you need Git, [Node.js](https://nodejs.org) 18.3 or newer, and [Claude Code](https://code.claude.com/docs) or
+[Codex](https://developers.openai.com/codex), installed and logged in. Run the commands below in a normal terminal, not inside Claude Code or Codex.
 
-### 1. This repository
+### Step 1. Download this repository
 
 ```bash
 git clone https://github.com/bogdancstrike/ai-agents-skills.git
 cd ai-agents-skills
 ```
 
-| For | Run |
+### Step 2. Install the agents and skills
+
+Run **one** of these:
+
+| You use | Run |
 | --- | --- |
 | Claude Code | `node install.mjs claude` |
 | Codex | `node install.mjs codex` |
 | Both | `node install.mjs all` |
 
-They then work in all your projects. Add `--dry-run` to see what would change first, or `--only agents`, `--only skills`
-or `--only principles` to install one part.
+This copies the five agents, the six skills and the shared rules to your home folder, so they work in **all** your projects. You do this once.
 
-- Files it replaces are saved in `~/.ai-agents-skills-backup`.
-- If you already have a `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`, it is left alone. Add the text of
-  [`principles/AGENTS.md`](principles/AGENTS.md) to it if you want the principles.
-- The principles apply to **every** session, not only to these agents. The rule you may want to change is the 200-line limit per file.
-- **In a single project**, copy both files from [`principles/`](principles) to its main folder. Codex and other tools read `AGENTS.md`;
-  Claude Code reads `CLAUDE.md`, which holds one line that loads `AGENTS.md`. You keep the rules in one place.
-- To update later: `git pull`, then run the same command again.
+### Step 3. Install Matt Pocock's skills
+
+The six `improve-codebase` skills use [his skills](https://github.com/mattpocock/skills) while they work. The agents do not need them.
+
+| You use | Run |
+| --- | --- |
+| Claude Code | `claude plugin install mattpocock-skills@claude-plugins-official` |
+| Codex | `codex plugin marketplace add mattpocock/skills`<br>`codex plugin add mattpocock-skills@mattpocock` |
+
+### Step 4. Check that it worked
+
+1. Open a terminal in any of your projects and start a **new** session: `claude` or `codex`.
+2. Ask: `Which custom agents do you have?` The answer should include the five names, such as `software-architect`.
+3. Type `/improve-codebase` in Claude Code, or `$improve-codebase` in Codex. The six skills should appear in the list.
+
+Nothing there? Close every open session and start a new one: agents and skills are read when a session starts.
 
 <details>
-<summary>Where the files go</summary>
+<summary>Options, updating, and what happens to your own files</summary>
+
+- **See the changes first:** add `--dry-run`. **Install one part:** add `--only agents`, `--only skills` or `--only principles`.
+- **Update:** `git pull`, then run the command from step 2 again.
+- **Files it replaces** are saved in `~/.ai-agents-skills-backup`.
+- **Your own rules stay.** If you already have a `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`, it is not changed. Add the text of
+  [`principles/AGENTS.md`](principles/AGENTS.md) to it if you want these principles.
+- **The principles apply to every session**, not only to these agents. The rule you may want to change is the 200-line limit per file.
+- **Rules for a single project:** copy both files from [`principles/`](principles) to its main folder. Codex and other tools read `AGENTS.md`;
+  Claude Code reads `CLAUDE.md`, which holds one line that loads `AGENTS.md`. You keep the rules in one place.
+- **Uninstall:** delete the files from the folders below.
 
 | | Claude Code | Codex |
 | --- | --- | --- |
@@ -84,82 +107,82 @@ or `--only principles` to install one part.
 | Files the skills share | `~/.claude/shared/` | `~/.agents/shared/` |
 | Principles | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` |
 
-One set of files serves both: the installer converts the agents and folder paths for Codex. To uninstall, delete what it added there.
+One set of files serves both: the installer converts the agents and folder paths for Codex.
 
 </details>
 
-### 2. Matt Pocock's skills
+### Optional: ECC
 
-[mattpocock/skills](https://github.com/mattpocock/skills): test-driven development, debugging, code review, design interviews and more.
-**The `improve-codebase` skills above need these.**
+[affaan-m/ECC](https://github.com/affaan-m/ECC) is a large collection of agents, skills and commands for many languages and frameworks. Nothing here needs it.
 
-**Claude Code**
-
-```bash
-claude plugin install mattpocock-skills@claude-plugins-official
-```
-
-**Codex**
-
-```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
-```
-
-Then run his `setup-matt-pocock-skills` skill once in each repository where you use them.
-
-### 3. ECC
-
-[affaan-m/ECC](https://github.com/affaan-m/ECC): a large collection of agents, skills and commands for many languages and frameworks. Optional.
-
-**Claude Code**
-
-```bash
-claude plugin marketplace add https://github.com/affaan-m/ECC
-claude plugin install ecc@ecc
-```
-
-**Codex**
-
-```bash
-codex plugin marketplace add affaan-m/ECC
-codex plugin add ecc@ecc
-```
+| You use | Run |
+| --- | --- |
+| Claude Code | `claude plugin marketplace add https://github.com/affaan-m/ECC`<br>`claude plugin install ecc@ecc` |
+| Codex | `codex plugin marketplace add affaan-m/ECC`<br>`codex plugin add ecc@ecc` |
 
 - Install it one way only. Do not also run its `install.sh`, or you get everything twice.
 - It comes with hooks, small programs that run by themselves during a session. In Claude Code, `/plugin configure ecc@ecc` turns them off.
 - With hundreds of skills it takes up part of every session's context. If you use little of it, disable it.
 
-### 4. Check that it worked
-
-Start a **new** session and ask: `Which agents and skills do you have?`
-
-Diagram, video, Three.js and other skills I use are in [More skills](docs/more-skills.md).
+Diagram, video, Three.js and other collections are in [More skills](docs/more-skills.md).
 
 ## Use
 
-**Agents**: ask for one by name, in Claude Code or Codex.
+| | Agents | Skills |
+| --- | --- | --- |
+| **What it is** | A specialist you give a task to | A guided process you start |
+| **How to start it** | Name it in a normal sentence | Type its command |
+| **Example** | `Use the code-reviewer agent on my last commit.` | `/improve-codebase-testing` |
+| **What you get** | It works separately and reports back in the chat | A report in your browser; you pick what to build |
 
-```text
-Use the software-architect agent to plan a login with two-factor authentication.
-Use the code-reviewer agent on my last commit.
-```
+Always start `claude` or `codex` **in the folder of the project** you want to work on.
 
-**Several in a row**
+### Use an agent
+
+Write what you want and which agent should do it. The same sentences work in Claude Code and Codex.
+
+| When you want to | Write |
+| --- | --- |
+| Plan before building | `Use the software-architect agent to plan a login with two-factor authentication.` |
+| Build or fix something | `Use the implementation-engineer agent to fix the failing test in the payments module.` |
+| Test it properly | `Use the qa-engineer agent to test the checkout flow and tell me if it is ready to release.` |
+| Get a second opinion | `Use the code-reviewer agent on my last commit.` |
+| Package or deploy | `Use the devops-engineer agent to write a Dockerfile for this project.` |
+
+**For a whole feature**, let them work one after another. Replace `[feature]` with yours:
 
 ```text
 Have software-architect plan [feature] and show me the plan. After I approve it, have implementation-engineer build it,
 then code-reviewer and qa-engineer check it in parallel, and implementation-engineer fix what they find.
 ```
 
-**Skills**: they start only when you call them, alone or with an area to focus on.
+For a small fix, `implementation-engineer` and then `code-reviewer` are enough. More, including agent teams: [the agents](docs/agents.md).
 
-| Claude Code | Codex |
-| --- | --- |
-| `/improve-codebase-performance` | `$improve-codebase-performance` |
-| `/improve-codebase-ui-ux the checkout` | `$improve-codebase-ui-ux the checkout` |
+### Use a skill
 
-Every agent uses its own tokens, and a full skill run on a large repository can take a while. Start with one agent, or one area.
+Type the command. In Codex, write `$` instead of `/`.
+
+| When you want to know | Claude Code | Codex |
+| --- | --- | --- |
+| What to build next | `/improve-codebase-features` | `$improve-codebase-features` |
+| What your tests would miss | `/improve-codebase-testing` | `$improve-codebase-testing` |
+| Where the interface annoys people | `/improve-codebase-ui-ux` | `$improve-codebase-ui-ux` |
+| What is slow | `/improve-codebase-performance` | `$improve-codebase-performance` |
+| Which docs are wrong | `/improve-codebase-docs` | `$improve-codebase-docs` |
+| What breaks as you grow | `/improve-codebase-scalability` | `$improve-codebase-scalability` |
+
+To look at one area only, which is faster, add it after the command: `/improve-codebase-performance the search page`
+
+**What happens next**
+
+1. It studies your project and checks each problem it finds. It may run your tests and the app.
+2. It opens a report in your browser, with the findings ranked.
+3. You answer in the chat which one you want, for example `Do number 2`.
+4. It asks about anything undecided, then builds it, tests first.
+
+Your files stay unchanged until step 3. Skills never start by themselves. More: [the skills](docs/skills.md).
+
+> Agents and skills use tokens from your own plan, and a full skill run on a large project can take a while. Start with one agent, or one area.
 
 ## Orca
 

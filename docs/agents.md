@@ -15,7 +15,7 @@ change the `model:` line at the top of each file, for example to `model: inherit
 
 ## Install
 
-See the [main README](../README.md#1-this-repository). To share them with one team or project only, copy `agents/` to `.claude/agents` in that
+See the [main README](../README.md#step-2-install-the-agents-and-skills). To share them with one team or project only, copy `agents/` to `.claude/agents` in that
 project, and both files in `principles/` to its main folder. `CLAUDE.md` loads `AGENTS.md`, so Claude Code and Codex follow the same rules.
 
 ## In Codex

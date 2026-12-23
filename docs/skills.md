@@ -15,8 +15,8 @@ They follow the approach of `improve-codebase-architecture` from [Matt Pocock's 
 
 ## Install
 
-1. Install [Matt Pocock's skills](../README.md#2-matt-pococks-skills) **as the plugin**, not with `npx skills add`: these skills call his by their plugin names, such as `mattpocock-skills:grilling`.
-2. Install [this repository](../README.md#1-this-repository). It copies the skills and the `shared` folder with the report template and scripts they use.
+1. Install [Matt Pocock's skills](../README.md#step-3-install-matt-pococks-skills) **as the plugin**, not with `npx skills add`: these skills call his by their plugin names, such as `mattpocock-skills:grilling`.
+2. Install [this repository](../README.md#step-2-install-the-agents-and-skills). It copies the skills and the `shared` folder with the report template and scripts they use.
 
 ### Optional: Playwright
 
