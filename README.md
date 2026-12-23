@@ -186,8 +186,24 @@ Your files stay unchanged until step 3. Skills never start by themselves. More: 
 
 ## Orca
 
-[Orca](https://orca.dev) is a desktop app for running several coding agents side by side, each in its own Git worktree. It uses the
-Claude Code and Codex you already have, so everything installed above works in it.
+[Orca](https://orca.dev) is a free, open-source desktop app for working with several coding agents at once. It runs the Claude Code, Codex
+and other agents you already have, on your own accounts, so **every agent and skill above works in it**.
+
+[![Orca: projects and agents on the left, a chat with an agent in the middle, its code changes on the right, and the phone app in front](docs/images/orca/orca.jpg)](docs/images/orca/orca.jpg)
+
+### Why use it
+
+In a plain terminal, two agents in the same project overwrite each other's files, and you have to remember which window is doing what.
+
+| Without Orca | With Orca |
+| --- | --- |
+| One agent at a time per project, or they collide | Each task gets its own **worktree**: a separate copy of the project on its own branch |
+| Checking every terminal to see who has finished | The sidebar shows who is working, who is done and who needs you |
+| Reading changes in another tool, then describing what to fix | Read the changes in Orca and write notes on the exact lines; the agent gets them |
+| Switching to GitHub to commit and open a pull request | Commit, push and open the pull request from the same window |
+| Waiting at your desk | Get a notification on your phone and answer from there |
+
+**You may not need it** if you run one agent at a time on small changes. Claude Code or Codex in a terminal is enough for that.
 
 ### Install Orca
 
@@ -198,13 +214,34 @@ brew install --cask stablyai/orca/orca   # macOS; use the full name, plain "orca
 yay -S stably-orca-bin                   # Arch Linux
 ```
 
-Open it and add your first repository. To run the agents as a team that talk to each other, each in its own pane, turn on
-**Claude Agent Teams** in Settings → Agents, then choose it when you start an agent ([example](docs/agents.md#as-a-team-that-talks-to-each-other-experimental)).
+Claude Code or Codex must be installed too: Orca starts them, it does not replace them.
 
-### Install the Taiga plugin
+### Your first task in Orca
 
-[orca-taiga](https://github.com/bogdancstrike/orca-taiga) puts your [Taiga](https://taiga.io) boards in Orca's sidebar. You hand a story to an agent,
-and when it finishes, the pull request opens and Taiga is updated. It is an unofficial community plugin.
+1. **Add your project.** Press **Add Repo** in the sidebar and choose its folder.
+2. **Create a worktree.** Press **+** next to the project, type a name such as `fix-login`, choose an agent, and create it.
+3. **Tell the agent what to do**, the same way as in a terminal: `Use the implementation-engineer agent to fix the login error.` Commands such as `/improve-codebase-testing` work too.
+4. **Start another.** Repeat steps 2 and 3 for the next task, or give the same task to Claude Code and Codex and keep the better result.
+5. **Review.** When an agent is done, open its changes, write notes on the lines you want different, and send them back to it.
+6. **Finish.** Commit, push and open the pull request from Orca. Then delete the worktree; your main copy was never touched.
+
+| Step 2: create a worktree and choose the agent | Step 5: a note on a line, sent to the agent |
+| --- | --- |
+| [![The Create worktree window with project, name and agent](docs/images/orca/create-worktree.jpg)](docs/images/orca/create-worktree.jpg) | [![A note on line 27 of a change, and the agent working on it](docs/images/orca/review-notes.jpg)](docs/images/orca/review-notes.jpg) |
+
+**The five agents as a team:** turn on **Claude Agent Teams** in Settings → Agents, then choose it in step 2. The agents talk to each other,
+each in its own pane ([example prompt](docs/agents.md#as-a-team-that-talks-to-each-other-experimental)).
+
+Several agents at once also use up your plan several times faster. Orca shows your remaining limits at the bottom of the window.
+More in [Orca's own guide](https://orca.dev/docs/first-session).
+
+### Add your Taiga boards
+
+If your team plans in [Taiga](https://taiga.io), my plugin [orca-taiga](https://github.com/bogdancstrike/orca-taiga) puts its boards in Orca's sidebar.
+Press **Start work** on a story: it creates the worktree and gives the agent the description and acceptance criteria. When the agent finishes,
+the pull request opens and Taiga is updated. It is an unofficial community plugin.
+
+[![A Taiga Kanban board in Orca, with a card being dragged to another column](docs/images/orca-taiga.png)](docs/images/orca-taiga.png)
 
 1. Open **[its page on orca.dev](https://orca.dev/plugins/bogdancstrike/orca-taiga)** and press **Open in Orca**.
 2. Press **Install**, read the access it asks for, and approve it.
@@ -228,4 +265,5 @@ To change something, edit it here, run `node --test test/*.test.mjs`, and instal
 ## Credits
 
 The `improve-codebase` skills follow the approach of `improve-codebase-architecture` from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT).
-The other collections belong to their authors and are linked, not copied. This repository is [MIT licensed](LICENSE).
+The other collections belong to their authors and are linked, not copied.
+The three [Orca screenshots](docs/images/orca) come from [stablyai/orca](https://github.com/stablyai/orca), © Lovecast Inc., [MIT](docs/images/orca/LICENSE). This repository is [MIT licensed](LICENSE).
