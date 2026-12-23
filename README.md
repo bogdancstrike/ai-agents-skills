@@ -44,6 +44,10 @@
 | [`improve-codebase-docs`](skills/improve-codebase-docs/SKILL.md) | What do the docs say that is no longer true? |
 | [`improve-codebase-scalability`](skills/improve-codebase-scalability/SKILL.md) | What breaks first as users, data or servers grow? |
 
+**And a seventh, by Matt Pocock**: [`improve-codebase-architecture`](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) asks which parts of the code are
+harder to understand, change and test than they need to be. It inspired the six above, and I use it alongside them all the time. It is not copied
+here: you get it with his skills in [step 3](#step-3-install-matt-pococks-skills).
+
 **[Principles](principles/AGENTS.md)**: the engineering rules the agents share, who is responsible for what, and the order of work.
 
 ## Install
@@ -72,7 +76,8 @@ This copies the five agents, the six skills and the shared rules to your home fo
 
 ### Step 3. Install Matt Pocock's skills
 
-The six `improve-codebase` skills use [his skills](https://github.com/mattpocock/skills) while they work. The agents do not need them.
+The six `improve-codebase` skills use [his skills](https://github.com/mattpocock/skills) while they work, and his collection includes
+`improve-codebase-architecture`, the seventh in the set. The agents do not need them.
 
 | You use | Run |
 | --- | --- |
@@ -83,7 +88,8 @@ The six `improve-codebase` skills use [his skills](https://github.com/mattpocock
 
 1. Open a terminal in any of your projects and start a **new** session: `claude` or `codex`.
 2. Ask: `Which custom agents do you have?` The answer should include the five names, such as `software-architect`.
-3. Type `/improve-codebase` in Claude Code, or `$improve-codebase` in Codex. The six skills should appear in the list.
+3. Type `/improve-codebase` in Claude Code, or `$improve-codebase` in Codex. The six skills should appear in the list, along with
+   `improve-codebase-architecture` from Matt.
 
 Nothing there? Close every open session and start a new one: agents and skills are read when a session starts.
 
@@ -170,8 +176,12 @@ Type the command. In Codex, write `$` instead of `/`.
 | What is slow | `/improve-codebase-performance` | `$improve-codebase-performance` |
 | Which docs are wrong | `/improve-codebase-docs` | `$improve-codebase-docs` |
 | What breaks as you grow | `/improve-codebase-scalability` | `$improve-codebase-scalability` |
+| Which code needs a better structure (by Matt) | `/mattpocock-skills:improve-codebase-architecture` | `$mattpocock-skills:improve-codebase-architecture` |
 
 To look at one area only, which is faster, add it after the command: `/improve-codebase-performance the search page`
+
+**Which one first?** On a project you want to clean up, a good order is `testing`, so that changes are safe, then `architecture`, so that the code is
+easier to change, and then the one that matters most to you.
 
 **What happens next**
 
@@ -179,6 +189,8 @@ To look at one area only, which is faster, add it after the command: `/improve-c
 2. It opens a report in your browser, with the findings ranked.
 3. You answer in the chat which one you want, for example `Do number 2`.
 4. It asks about anything undecided, then builds it, tests first.
+
+Matt's architecture skill works the same way up to step 3, then discusses the new design with you before anything is built.
 
 Your files stay unchanged until step 3. Skills never start by themselves. More: [the skills](docs/skills.md).
 

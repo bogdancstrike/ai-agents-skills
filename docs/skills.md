@@ -2,7 +2,7 @@
 
 Six skills for Claude Code and Codex that examine a codebase from one angle each, show what they found as an HTML page in your browser, and then build the improvement you pick.
 
-They follow the approach of `improve-codebase-architecture` from [Matt Pocock's skills](https://github.com/mattpocock/skills), and they use several of his skills while they work.
+They follow the approach of [`improve-codebase-architecture`](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) from [Matt Pocock's skills](https://github.com/mattpocock/skills), and they use several of his skills while they work.
 
 | Command | The question it answers |
 |---|---|
@@ -12,6 +12,16 @@ They follow the approach of `improve-codebase-architecture` from [Matt Pocock's 
 | `/improve-codebase-performance` | What is slow, and what never ends? Measures operations, reads database query plans and indexes, looks for infinite loops and memory leaks. |
 | `/improve-codebase-docs` | What do the docs say that is no longer true? Checks their claims against the code and by following them. |
 | `/improve-codebase-scalability` | What breaks first as users, data or servers grow? Looks at in-memory queues and state, unbounded work and shared bottlenecks, and suggests the smallest step past each limit. |
+
+### Together with `improve-codebase-architecture`
+
+Matt's own skill is the seventh of the set, and worth using with the other six. It looks for code whose structure makes it hard to understand, change and test,
+starting with the parts that change most. It shows each candidate with a before and after diagram, then works out the design of the one you pick with you.
+
+- **Claude Code:** `/mattpocock-skills:improve-codebase-architecture`
+- **Codex:** `$mattpocock-skills:improve-codebase-architecture`
+
+It is installed with his skills, not with this repository. The testing skill points to it when a behaviour cannot be tested without reshaping the code.
 
 ## Install
 
