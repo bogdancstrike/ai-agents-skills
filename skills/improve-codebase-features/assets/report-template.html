@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature ideas for {{REPO}}</title>
+<!--UI_KIT-->
+<style>
+  :root { color-scheme: light dark; --page:#fff; --soft:#f4f5f6; --ink:#16181b; --mute:#5c636b; --rule:#dcdfe3; --mark:#1f5fbf; }
+  @media (prefers-color-scheme: dark) { :root { --page:#15171a; --soft:#1e2125; --ink:#e8eaed; --mute:#a0a7b0; --rule:#33383e; --mark:#8ab4f8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:16px/1.6 system-ui, sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; text-wrap:balance; }
+  h2 { font-size:1.5rem; line-height:1.25; margin:0; text-wrap:balance; }
+  h3 { font-size:1rem; margin:0 0 6px; }
+  p, ul, ol { margin:0 0 12px; max-width:70ch; }
+  ul, ol { padding-left:1.2em; }
+  a { color:var(--mark); }
+  code, pre { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; }
+  code { overflow-wrap:anywhere; }
+  pre { background:var(--soft); border-radius:8px; padding:14px 16px; overflow-x:auto; line-height:1.5; margin:0 0 12px; }
+  .mute { color:var(--mute); }
+  .index { width:100%; border-collapse:collapse; margin:28px 0 0; }
+  .index th { text-align:left; font-weight:600; color:var(--mute); font-size:.875rem; }
+  .index th, .index td { padding:10px 16px 10px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .feature { border-top:1px solid var(--rule); margin-top:64px; padding-top:32px; scroll-margin-top:16px; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0 18px; color:var(--mute); font-size:.9rem; }
+  .strength { font-weight:600; color:var(--ink); }
+  .lead { font-size:1.08rem; }
+  .mocks { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; margin:24px 0 32px; }
+  .mock { margin:0; max-width:100%; }
+  .mock .view { overflow:hidden; border:1px solid var(--rule); border-radius:12px; max-width:100%; }
+  .mock iframe { display:block; border:0; transform-origin:0 0; }
+  .mock figcaption { color:var(--mute); font-size:.9rem; margin-top:8px; max-width:60ch; }
+  .details { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:24px 40px; }
+  .details > section { min-width:0; }
+  .mermaid { background:none; padding:0; }
+  .closing h2 { margin-bottom:12px; }
+  .closing { border-top:1px solid var(--rule); margin-top:64px; padding-top:32px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Feature ideas for {{REPO}}</h1>
+    <p class="mute">{{DATE}}. {{ONE_SENTENCE_ON_WHAT_WAS_LOOKED_AT}}</p>
+    <table class="index">
+      <thead><tr><th>Feature</th><th>What it gives you</th><th>Strength</th><th>Size</th></tr></thead>
+      <tbody>
+        <!-- one row per feature, strongest first -->
+        <tr><td><a href="#{{ID}}">{{TITLE}}</a></td><td>{{ONE_LINE}}</td><td>{{STRENGTH}}</td><td>{{SIZE}}</td></tr>
+      </tbody>
+    </table>
+  </header>
+
+  <!-- repeat for each feature -->
+  <article class="feature" id="{{ID}}">
+    <h2>{{TITLE}}</h2>
+    <div class="badges"><span class="strength">{{STRENGTH}}</span><span>{{KIND}}</span><span>Size {{SIZE}}</span></div>
+    <p class="lead">{{WHAT_IT_DOES}}</p>
+
+    <div class="mocks">
+      <template data-mock data-shell="{{ROUTE}}" data-w="390" data-h="760" data-label="{{WHERE_TO_LOOK}}">
+        {{MOCK_MARKUP}}
+      </template>
+      <!-- no UI? use: <pre class="sample">…</pre> -->
+    </div>
+
+    <div class="details">
+      <section><h3>Why now</h3><p>{{TODAY}} <code>{{FILE:LINE}}</code></p></section>
+      <section><h3>How it is built</h3><p>{{MODULE_SEAM_REUSE}}</p><pre>{{INTERFACE}}</pre></section>
+      <section><h3>How it is tested</h3><ul><li>{{BEHAVIOUR}}</li></ul></section>
+      <section><h3>Risks and limits</h3><p>{{RISKS}}</p></section>
+    </div>
+    <!-- optional: <pre class="mermaid">flowchart LR …</pre> -->
+  </article>
+
+  <section class="closing" id="start">
+    <h2>Where to start</h2>
+    <p>{{PICK_AND_WHY}} <a href="#{{ID}}">See the details</a>.</p>
+  </section>
+
+  <section class="closing" id="dropped">
+    <h2>Considered and dropped</h2>
+    <ul><li>{{IDEA}}: {{REASON}}</li></ul>
+  </section>
+</main>
+
+<script>
+  // Each mock gets its own frame with the app's real CSS, at a real viewport size.
+  const kit = document.getElementById('ui-kit');
+  const attrs = (list) => Object.entries(list || {})
+    .map(([k, v]) => ` ${k}="${String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`).join('');
+  const shells = kit ? JSON.parse(kit.dataset.shell) : {};
+  const fits = [];
+  for (const tpl of document.querySelectorAll('template[data-mock]')) {
+    const w = Number(tpl.dataset.w) || 390, h = Number(tpl.dataset.h) || 760;
+    const shell = shells[tpl.dataset.shell] || Object.values(shells)[0] || {};
+    const fig = document.createElement('figure');
+    fig.className = 'mock';
+    const view = document.createElement('div');
+    view.className = 'view';
+    const frame = document.createElement('iframe');
+    frame.width = w; frame.height = h;
+    frame.title = tpl.dataset.label || 'Mock';
+    frame.setAttribute('sandbox', 'allow-same-origin'); // no scripts, no navigation
+    frame.srcdoc = `<!doctype html><html${attrs(shell.html)}><head><meta charset="utf-8">${kit ? kit.innerHTML : ''}` +
+      `<style>html,body{scrollbar-gutter:auto!important;scrollbar-width:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}</style>` +
+      `</head><body${attrs(shell.body)}>${tpl.innerHTML}</body></html>`;
+    const cap = document.createElement('figcaption');
+    cap.textContent = tpl.dataset.label || '';
+    view.append(frame); fig.append(view, cap); tpl.replaceWith(fig);
+    fits.push(() => {
+      const s = Math.min(1, fig.parentElement.clientWidth / w);
+      frame.style.transform = `scale(${s})`;
+      view.style.width = `${w * s}px`; view.style.height = `${h * s}px`;
+    });
+  }
+  const fitAll = () => fits.forEach((f) => f());
+  fitAll(); addEventListener('resize', fitAll);
+</script>
+<script type="module">
+  if (document.querySelector('pre.mermaid')) {
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    mermaid.initialize({ startOnLoad: false, theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral' });
+    await mermaid.run();
+  }
+</script>
+</body>
+</html>

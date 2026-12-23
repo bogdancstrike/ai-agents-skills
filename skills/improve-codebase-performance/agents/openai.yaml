@@ -1,0 +1,6 @@
+# Codex only: the name shown in its menus, and "start only when the user asks".
+interface:
+  display_name: "Improve Codebase Performance"
+  short_description: "Measure what is slow and what never ends"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+# Codex only: the name shown in its menus, and "start only when the user asks".
+interface:
+  display_name: "Improve Codebase Features"
+  short_description: "Find what is worth building next, with mocks"
+policy:
+  allow_implicit_invocation: false

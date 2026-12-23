@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{REPORT_TITLE}}</title>
+<!--UI_KIT-->
+<style>
+  :root { color-scheme: light dark; --page:#fff; --soft:#f4f5f6; --ink:#16181b; --mute:#5c636b; --rule:#dcdfe3; --mark:#1f5fbf; --bad:#b3261e; --bad-soft:#fbeceb; --good:#1b6e3c; --good-soft:#e8f4ec; }
+  @media (prefers-color-scheme: dark) { :root { --page:#15171a; --soft:#1e2125; --ink:#e8eaed; --mute:#a0a7b0; --rule:#33383e; --mark:#8ab4f8; --bad:#f2938c; --bad-soft:#382120; --good:#83cf9f; --good-soft:#1b3024; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:16px/1.6 system-ui, sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; text-wrap:balance; }
+  h2 { font-size:1.5rem; line-height:1.25; margin:0; text-wrap:balance; }
+  h3 { font-size:1rem; margin:0 0 6px; }
+  p, ul, ol { margin:0 0 12px; max-width:70ch; }
+  ul, ol { padding-left:1.2em; }
+  a { color:var(--mark); }
+  code, pre { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; }
+  code { overflow-wrap:anywhere; }
+  pre { background:var(--soft); border-radius:8px; padding:14px 16px; overflow-x:auto; line-height:1.5; margin:0 0 12px; }
+  table { border-collapse:collapse; width:100%; }
+  th { text-align:left; font-weight:600; color:var(--mute); font-size:.875rem; }
+  th, td { padding:10px 16px 10px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .scroll { overflow-x:auto; }
+  .mute { color:var(--mute); }
+  .facts { display:flex; flex-wrap:wrap; gap:16px 40px; margin:24px 0 0; }
+  .facts div { max-width:24ch; }
+  .facts dt { color:var(--mute); font-size:.875rem; }
+  .facts dd { margin:0; font-size:1.35rem; font-weight:600; line-height:1.3; }
+  .index { margin-top:28px; }
+  .finding, .closing { border-top:1px solid var(--rule); margin-top:64px; padding-top:32px; scroll-margin-top:16px; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0 18px; color:var(--mute); font-size:.9rem; }
+  .strength { font-weight:600; color:var(--ink); }
+  .lead { font-size:1.08rem; }
+  .visual { margin:24px 0 32px; }
+  .visual figcaption, .caption { color:var(--mute); font-size:.9rem; margin-top:8px; max-width:70ch; }
+  .details { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:24px 40px; }
+  .details > section { min-width:0; }
+  .closing h2 { margin-bottom:12px; }
+  /* before / after */
+  .sides { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:24px; align-items:start; }
+  .sides > * { min-width:0; margin:0; }
+  .side-title { font-weight:600; margin-bottom:8px; }
+  /* measured bars: --v is a percentage of the longest */
+  .bars { display:grid; grid-template-columns:max-content 1fr max-content; gap:10px 14px; align-items:center; max-width:760px; }
+  .bars > div { display:contents; }
+  .bars i { display:block; height:18px; border-radius:3px; background:var(--mute); width:max(2px, calc(var(--v) * 1%)); }
+  .bars .bad i { background:var(--bad); } .bars .good i { background:var(--good); }
+  .bars b { font-variant-numeric:tabular-nums; }
+  /* what happens, in order */
+  .timeline { list-style:none; padding:0; margin:0; max-width:none; }
+  .timeline li { display:grid; grid-template-columns:5.5em 1fr; gap:14px; padding:8px 12px; border-bottom:1px solid var(--rule); }
+  .timeline li > :first-child { color:var(--mute); font-variant-numeric:tabular-nums; }
+  .timeline .bad { background:var(--bad-soft); } .timeline .good { background:var(--good-soft); }
+  /* code or text that changes */
+  .diff span { display:block; white-space:pre-wrap; overflow-wrap:anywhere; padding:0 6px; }
+  .diff .del { background:var(--bad-soft); } .diff .ins { background:var(--good-soft); }
+  .diff .del::before { content:"- "; } .diff .ins::before { content:"+ "; }
+  /* a screenshot with numbered pins, placed in % */
+  .shot { position:relative; border:1px solid var(--rule); border-radius:8px; overflow:hidden; }
+  .shot img { display:block; width:100%; }
+  .pin { position:absolute; transform:translate(-50%, -50%); width:26px; height:26px; border-radius:50%; background:#b3261e; color:#fff; border:2px solid #fff; font:700 13px/22px system-ui, sans-serif; text-align:center; }
+  /* a screen drawn with the app's own CSS */
+  .mocks { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; }
+  .mock { margin:0; max-width:100%; }
+  .mock .view { overflow:hidden; border:1px solid var(--rule); border-radius:12px; max-width:100%; }
+  .mock iframe { display:block; border:0; transform-origin:0 0; }
+  /* hand-drawn SVG */
+  .chart { display:block; width:100%; max-width:760px; height:auto; }
+  .chart text { fill:var(--mute); font:13px system-ui, sans-serif; }
+  .chart .axis { stroke:var(--rule); } .chart .now { stroke:var(--bad); } .chart .then { stroke:var(--good); } .chart .limit { stroke:var(--mute); stroke-dasharray:5 5; }
+  .chart path, .chart line { fill:none; stroke-width:2; }
+  .mermaid { background:none; padding:0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{REPORT_TITLE}}</h1>
+    <p class="mute">{{DATE}}. {{WHAT_WAS_LOOKED_AT_AND_HOW}}</p>
+    <dl class="facts">
+      <!-- two to five numbers you measured in this run -->
+      <div><dt>{{FACT_NAME}}</dt><dd>{{FACT_VALUE}}</dd></div>
+    </dl>
+    <div class="scroll"><table class="index">
+      <thead><tr><th>Finding</th><th>What it costs today</th><th>Strength</th><th>Size</th></tr></thead>
+      <tbody>
+        <!-- one row per finding, in the order you would do them -->
+        <tr><td><a href="#{{ID}}">{{TITLE}}</a></td><td>{{COST}}</td><td>{{STRENGTH}}</td><td>{{SIZE}}</td></tr>
+      </tbody>
+    </table></div>
+  </header>
+
+  <!-- repeat for each finding -->
+  <article class="finding" id="{{ID}}">
+    <h2>{{TITLE}}</h2>
+    <div class="badges"><span class="strength">{{STRENGTH}}</span><span>{{EVIDENCE_GRADE}}</span><span>Size {{SIZE}}</span></div>
+    <p class="lead">{{WHAT_HAPPENS_AND_TO_WHOM}}</p>
+    <figure class="visual">
+      {{VISUAL}}
+      <figcaption>{{WHAT_TO_NOTICE}}</figcaption>
+    </figure>
+    <div class="details">
+      <!-- the sections the skill asks for -->
+      <section><h3>{{SECTION}}</h3><p>{{TEXT}}</p></section>
+    </div>
+  </article>
+
+  <section class="closing" id="start">
+    <h2>Where to start</h2>
+    <p>{{PICK_AND_WHY}} <a href="#{{ID}}">See the details</a>.</p>
+  </section>
+  <section class="closing" id="sound">
+    <h2>Checked and sound</h2>
+    <ul><li>{{WHAT_HELD_UP}}</li></ul>
+  </section>
+  <section class="closing" id="dropped">
+    <h2>Considered and dropped</h2>
+    <ul><li>{{IDEA}}: {{REASON}}</li></ul>
+  </section>
+  <section class="closing" id="limits">
+    <h2>Not checked</h2>
+    <ul><li>{{WHAT_AND_WHY}}</li></ul>
+  </section>
+</main>
+<script>
+  // Each mock gets its own frame with the app's real CSS, at a real viewport size.
+  const kit = document.getElementById('ui-kit');
+  const attrs = (list) => Object.entries(list || {})
+    .map(([k, v]) => ` ${k}="${String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`).join('');
+  const shells = kit ? JSON.parse(kit.dataset.shell) : {};
+  const fits = [];
+  for (const tpl of document.querySelectorAll('template[data-mock]')) {
+    const w = Number(tpl.dataset.w) || 390, h = Number(tpl.dataset.h) || 760;
+    const shell = shells[tpl.dataset.shell] || Object.values(shells)[0] || {};
+    const fig = document.createElement('figure');
+    fig.className = 'mock';
+    const view = document.createElement('div');
+    view.className = 'view';
+    const frame = document.createElement('iframe');
+    frame.width = w; frame.height = h;
+    frame.title = tpl.dataset.label || 'Mock';
+    frame.setAttribute('sandbox', 'allow-same-origin'); // no scripts, no navigation
+    frame.srcdoc = `<!doctype html><html${attrs(shell.html)}><head><meta charset="utf-8">${kit ? kit.innerHTML : ''}` +
+      `<style>html,body{scrollbar-gutter:auto!important;scrollbar-width:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}</style>` +
+      `</head><body${attrs(shell.body)}>${tpl.innerHTML}</body></html>`;
+    const cap = document.createElement('figcaption');
+    cap.textContent = tpl.dataset.label || '';
+    view.append(frame); fig.append(view, cap); tpl.replaceWith(fig);
+    fits.push(() => {
+      const s = Math.min(1, fig.parentElement.clientWidth / w);
+      frame.style.transform = `scale(${s})`;
+      view.style.width = `${w * s}px`; view.style.height = `${h * s}px`;
+    });
+  }
+  const fitAll = () => fits.forEach((f) => f());
+  fitAll(); addEventListener('resize', fitAll);
+</script>
+<script type="module">
+  if (document.querySelector('pre.mermaid')) {
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    mermaid.initialize({ startOnLoad: false, theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral' });
+    await mermaid.run();
+  }
+  window.reportReady = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Codex only: the name shown in its menus, and "start only when the user asks".
+interface:
+  display_name: "Improve Codebase UI/UX"
+  short_description: "Find where the interface gets in the way"
+policy:
+  allow_implicit_invocation: false

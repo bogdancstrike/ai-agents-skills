@@ -1,0 +1,6 @@
+# Codex only: the name shown in its menus, and "start only when the user asks".
+interface:
+  display_name: "Improve Codebase Scalability"
+  short_description: "Find what breaks first as the system grows"
+policy:
+  allow_implicit_invocation: false
